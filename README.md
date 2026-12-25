@@ -118,7 +118,7 @@ A review can carry more than one theme, so the theme columns don't add up to "An
 
 ### 6. Complaint themes
 
-The starting themes left 105 of 148 rows untagged. A second pass searched complaint text only (review titles, cons and YouTube transcripts), and 97 rows then matched at least one theme. Its themes and counts therefore differ from the tables above.
+The starting themes left 105 of 148 rows untagged. A second pass searched complaint text only (review titles, cons and YouTube transcripts), and 96 rows then matched at least one theme. Its themes and counts therefore differ from the tables above.
 
 | Theme | Rows tagged | Glassdoor | YouTube | Avg. rating | Rated 1–2 stars |
 |---|---|---|---|---|---|
