@@ -10,6 +10,8 @@ Completed as part of an Amazon externship through Extern (Sep–Nov 2026).
 - **Sentiment:** 60% of Glassdoor reviews scored positive and 11% negative, mostly tied to pay and benefits
 - **Priority segment:** Full-Time Associates, who wrote 55% of the reviews and ranked first of 5 segments
 - **Priority theme:** Rate & Performance Pressure, the lowest-rated of 4 complaint themes (2.95 stars, against 3.45 overall)
+- **Top dissatisfaction signal:** reviews citing rate pressure were 2.2x as likely to give 1–2 stars, and 73% came from Full-Time Associates
+- **Theme coverage:** raised from 29% to 65% of the data by retagging on complaint text
 - **Recommendation:** a two-week pilot that reviews rate targets against physical workload (proposed, not run)
 
 ## Data
@@ -37,7 +39,7 @@ Data files are not included in this repo because the text is third-party content
 | `08_segment_labelled_data.ipynb` | Assigns each Glassdoor review to one of 5 workforce segments |
 | `09_segment_analysis.ipynb` | Joins segments to themes and builds the theme-by-segment tables |
 | `10_friction_table.ipynb` | Builds the friction table for the top segment and checks each quote against the review text |
-| `11_complaint_themes.ipynb` | Retags the data using complaint text only and compares themes by star rating |
+| `11_complaint_themes.ipynb` | Retags the data using complaint text only, compares themes by star rating, and checks which segment raises them |
 
 ## Findings
 
@@ -130,6 +132,19 @@ The starting themes left 105 of 148 rows untagged. A second pass searched compla
 Average ratings use Glassdoor only, since videos have no star rating. The 1–2 star share is out of all tagged rows. The overall average is 3.45 stars.
 
 **Rate & Performance Pressure is the smallest theme but the lowest rated**, and it is something a site team could act on, so it became the priority.
+
+**Which theme goes with low ratings?** Glassdoor reviews only (n = 139):
+
+| Theme | Rated 1–2 stars, with theme | Rated 1–2 stars, without | Times as likely |
+|---|---|---|---|
+| **Rate & Performance Pressure** | 32% (7 of 22) | 15% (17 of 117) | **2.2x** |
+| Turnover & Management | 28% (9 of 32) | 14% (15 of 107) | 2.0x |
+| Shifts, Hours & Scheduling | 25% (8 of 32) | 15% (16 of 107) | 1.7x |
+| Physical Strain & Fatigue | 18% (7 of 40) | 17% (17 of 99) | 1.0x |
+
+- **Full-Time Associates wrote 16 of the 22 rate-pressure reviews (73%)**, against 55% of all reviews.
+- **47% of reviews (66 of 139)** mention physical strain or shift problems.
+- These groups are small, and the comparison shows an association, not a cause.
 
 ## Recommendation
 
